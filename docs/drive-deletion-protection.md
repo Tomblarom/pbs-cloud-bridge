@@ -125,7 +125,7 @@ For the M2 run (measurement) and the M3 decision:
 - [ ] **No permanent deletes.** Over the full M2 prune and GC scenario, including a GC of at least 10 000 chunks, the Cloud project's Drive API metrics show 0 calls to `files.delete` and `files.emptyTrash`, and the number of trashed objects on Drive equals the number of S3 deletes reported by the gateway.
 - [ ] **Fail-closed delete.** Where a second consumer account or a Workspace shared drive is available, a gateway with a role that cannot trash returns errors on S3 DELETE, GC aborts with "failed to delete some objects", and a retry after fixing the role completes without data loss.
 - [ ] **Recovery drill.** A snapshot pruned and GC'd in the lab, with its manifest, indexes and chunks all trashed, is restored byte for byte from the Drive trash within a recorded time, and a following Verify reports zero errors. Record whether duplicate names occur after re-upload.
-- [ ] **Quota effect.** Record Drive usage before and after GC and the trashed bytes; the extrapolation for 150 GB and 500 GB includes steady-state trash of 30 days of daily deleted bytes.
+- [ ] **Quota effect.** Record Drive usage before and after GC and the trashed bytes; the size extrapolation includes steady-state trash of 30 days of daily deleted bytes.
 - [ ] **Scope test.** With the gateway token, `files.emptyTrash` is refused (documented but untested).
 
 For M4:
@@ -133,15 +133,6 @@ For M4:
 - [ ] A start-up self-check fails when `use_trash` is false or the scope is not `drive.file`, and a test covers it.
 - [ ] The setup guide states the tier 1 guarantee and its limit (configuration, not permission), the 30-day window, and the Workspace option.
 - [ ] The restore drill is part of "Documented limits and a restore drill".
-
-### Proposed `TODO.md` changes
-
-TODO.md was not edited. Proposed edits:
-
-- M2, add: "Delete behaviour: zero `files.delete` and `files.emptyTrash` calls during prune and GC; trashed object count matches gateway deletes; quota effect of trash recorded; a pruned snapshot is restored from the Drive trash."
-- M3, add: "Record the deletion protection tier (Drive trash, or Workspace shared drive) with the reasoning from [Drive deletion protection](docs/drive-deletion-protection.md)."
-- M4, add: "Start-up check for `drive.file` and `use_trash`; documented 30-day recovery window and untrash procedure."
-- M4, optional: "Use a dedicated Google Cloud project per workload until the per-client-ID quota and visibility questions are tested."
 
 ## Not verified
 
