@@ -28,15 +28,19 @@ Pick one option based on M2 and record the reasoning and effort estimate in `doc
 - (b) **Thin layer in front of rclone**: object count or per-object API overhead is the blocker, for example by packing chunks. Requires a durable index, conditional writes, crash recovery and safe space reclamation.
 - (c) **Dedicated gateway**: a correctness gap remains after rclone tuning and an upstream fix attempt.
 
-Every option must also meet the deletion-protection criteria below. Record the chosen protection tier (Drive trash with a configuration check, or a Workspace shared drive with the gateway as Content manager) and the reasoning.
+Every option must also meet the deletion-protection criteria below.
 
 Bugs found in rclone are reported or fixed upstream first.
 
 ### Deletion protection (applies to M3 and M4)
 
-- [ ] The credentials used by the gateway cannot permanently delete backup data. A deliberate delete through those credentials leaves the data recoverable for a documented retention period (target: at least 30 days) without the gateway's help.
-- [ ] PBS prune and GC still work, and the space they free is reclaimed only through a separate, documented step or after the retention period.
-- [ ] A test shows both: a delete through the gateway credentials is recoverable, and a full prune + GC cycle completes without errors.
+Chosen tier for consumer Google accounts: **Drive trash with a configuration check.** A `drive.file` token can technically delete permanently, and consumer accounts offer no role that only allows trashing. The guarantee is therefore enforced by configuration, not by permission: it covers bugs, operator mistakes and PBS-side errors for 30 days, but not a stolen token. A Google Workspace shared drive with the gateway as Content manager would give a permission-based guarantee; it is documented as an untested option.
+
+- [ ] The gateway never deletes permanently: every S3 DELETE becomes a move to the Drive trash, and nothing calls `files.delete` or `files.emptyTrash`.
+- [ ] The gateway refuses to start if Drive trash is disabled or the scope is not `drive.file`.
+- [ ] Data deleted through the gateway stays recoverable from the Drive trash for 30 days without the gateway's help, and the procedure is documented.
+- [ ] PBS prune and GC still work. A test shows a full prune + GC cycle without errors and a byte-for-byte restore of a pruned snapshot from the trash.
+- [ ] The documentation states the limits: configuration rather than permission, the 30-day window, trashed data counting against storage quota.
 
 Background and sources: [Drive deletion protection](docs/drive-deletion-protection.md).
 
