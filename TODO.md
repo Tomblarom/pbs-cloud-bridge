@@ -32,7 +32,7 @@ Bugs found in rclone are reported or fixed upstream first.
 ## M4 – Implementation
 
 - [ ] Container image and LXC instructions running next to PBS.
-- [ ] Setup guide: OAuth sign-in by the user, `crypt` or PBS client-side encryption, PBS datastore settings.
+- [ ] Setup guide: OAuth sign-in by the user with their own Google OAuth client ID (rclone's shared client ID is heavily rate limited from April 2027), `crypt` or PBS client-side encryption, PBS datastore settings.
 - [ ] Health check and basic metrics (requests, retries, errors, latency).
 - [ ] Automated tests: S3 compatibility subset used by PBS, interrupted-write and restart scenarios.
 - [ ] Cleanup procedure for orphaned temporary uploads on the backend.
