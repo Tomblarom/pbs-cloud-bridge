@@ -37,7 +37,7 @@ Bugs found in rclone are reported or fixed upstream first.
 - [ ] PBS prune and GC still work, and the space they free is reclaimed only through a separate, documented step or after the retention period.
 - [ ] A test shows both: a delete through the gateway credentials is recoverable, and a full prune + GC cycle completes without errors.
 
-Research: [Drive deletion protection](docs/drive-deletion-protection.md) (in progress).
+Research on Google Drive options is in progress.
 
 ## M4 – Implementation
 
