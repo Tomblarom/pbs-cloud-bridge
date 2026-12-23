@@ -48,6 +48,8 @@ Background and sources: [Drive deletion protection](docs/drive-deletion-protecti
 
 - [ ] Container image and LXC instructions running next to PBS.
 - [ ] Setup guide: OAuth sign-in by the user with their own Google OAuth client ID (rclone's shared client ID is heavily rate limited from April 2027), `crypt` or PBS client-side encryption, PBS datastore settings.
+- [ ] Nothing reaches the cloud unencrypted: either the synced snapshots are already encrypted by the PBS client, or the bridge uses rclone `crypt`. A test confirms that stored objects contain no plaintext.
+- [ ] PBS integration guide: S3 endpoint (path-style, certificate fingerprint, `Skip If-None-Match` off), S3 datastore with a dedicated local cache, and a local sync job from an existing datastore, with prune and GC schedules.
 - [ ] Health check and basic metrics (requests, retries, errors, latency).
 - [ ] Automated tests: S3 compatibility subset used by PBS, interrupted-write and restart scenarios.
 - [ ] Cleanup procedure for orphaned temporary uploads on the backend.
