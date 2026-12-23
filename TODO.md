@@ -17,7 +17,7 @@ Acceptance criteria:
 - [ ] Interrupted uploads and a gateway restart leave no visible partial objects; retries succeed.
 - [ ] GC and empty-cache reattach complete within PBS timeouts at a representative object count (at least 10 000 chunks; target 50 000+).
 - [ ] Recorded per run: data volume, object and folder counts, wall time, Drive request and 403/429 retry counts, cold listing time.
-- [ ] Extrapolated duration and Drive quota usage for a first full upload and for daily incrementals at about 150 GB and 500 GB.
+- [ ] Extrapolated duration and Drive quota usage for a first full upload and for daily incrementals at generic datastore sizes of 100 GB, 500 GB and 1 TB.
 
 ## M3 – Implementation decision
 
@@ -27,7 +27,17 @@ Pick one option based on M2 and record the reasoning and effort estimate in `doc
 - (b) **Thin layer in front of rclone**: object count or per-object API overhead is the blocker, for example by packing chunks. Requires a durable index, conditional writes, crash recovery and safe space reclamation.
 - (c) **Dedicated gateway**: a correctness gap remains after rclone tuning and an upstream fix attempt.
 
+Every option must also meet the deletion-protection criterion below.
+
 Bugs found in rclone are reported or fixed upstream first.
+
+### Deletion protection (applies to M3 and M4)
+
+- [ ] The credentials used by the gateway cannot permanently delete backup data. A deliberate delete through those credentials leaves the data recoverable for a documented retention period (target: at least 30 days) without the gateway's help.
+- [ ] PBS prune and GC still work, and the space they free is reclaimed only through a separate, documented step or after the retention period.
+- [ ] A test shows both: a delete through the gateway credentials is recoverable, and a full prune + GC cycle completes without errors.
+
+Research: [Drive deletion protection](docs/drive-deletion-protection.md) (in progress).
 
 ## M4 – Implementation
 
